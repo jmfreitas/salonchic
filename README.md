@@ -2,7 +2,7 @@
 
 Salão de beleza de faz de conta para bonecas. A cliente folheia a revista, escolhe um penteado, uma maquilhagem ou os dois, junta extras e recebe um talão. A cabeleireira segue o passo a passo desenhado e soma os brilhos, a moeda do salão, na caixa. No fim, a cliente responde a um inquérito com carinhas.
 
-- 13 penteados e 8 maquilhagens, cada um com 4 passos desenhados
+- 13 penteados e 15 maquilhagens, cada um com 4 passos desenhados
 - Extras para cabelo e para maquilhagem
 - Preços e nome do salão editáveis em **Caixa**
 - Tudo fica guardado só no navegador, sem conta nem servidor

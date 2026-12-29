@@ -258,6 +258,24 @@ const CATALOGO = {
       "passo4": true
     },
     {
+      "id": "sardas-e-sol",
+      "nome": "Sardas e sol",
+      "nivel": "fácil",
+      "precisa": "esponja, blush cor de pêssego, tinta castanha e amarela, pincel fino, rímel e batom",
+      "preco": 8,
+      "frase": "Cara de férias, mesmo no inverno.",
+      "cor": "#9CD3F0",
+      "passos": [
+        "Passa a esponja no rosto todo, com toques leves.",
+        "Põe blush cor de pêssego nas duas bochechas.",
+        "Com a ponta do pincel fino, faz pintinhas castanhas no nariz e nas bochechas.",
+        "Pinta um sol amarelo por baixo de um dos olhos. Acaba com o rímel e o batom."
+      ],
+      "dica": "as sardas ficam mais bonitas espalhadas: umas maiores, outras mais pequenas, sem as alinhar.",
+      "antes": "",
+      "passo4": true
+    },
+    {
       "id": "batom-vermelho",
       "nome": "Batom vermelho",
       "nivel": "fácil",
@@ -276,6 +294,42 @@ const CATALOGO = {
       "passo4": true
     },
     {
+      "id": "joaninha",
+      "nome": "Joaninha",
+      "nivel": "fácil",
+      "precisa": "tinta vermelha e preta, pincel, pincel fino, rímel e batom vermelho",
+      "preco": 9,
+      "frase": "Uma joaninha em cada bochecha.",
+      "cor": "#FFE08A",
+      "passos": [
+        "Pinta um círculo vermelho em cada bochecha.",
+        "Faz a cabeça preta em cima, com duas antenas, e um risco ao meio.",
+        "Põe duas pintas pretas de cada lado do risco.",
+        "Pinta a ponta do nariz de preto. Acaba com o rímel e o batom vermelho."
+      ],
+      "dica": "espera que o vermelho seque antes de pores o preto.",
+      "antes": "",
+      "passo4": true
+    },
+    {
+      "id": "coracoes",
+      "nome": "Corações",
+      "nivel": "fácil",
+      "precisa": "blush, tinta cor-de-rosa forte, pincel, pincel fino, rímel e batom a condizer",
+      "preco": 9,
+      "frase": "Para dizer \"gosto de ti\" sem falar.",
+      "cor": "#CDB9F5",
+      "passos": [
+        "Põe blush nas duas bochechas.",
+        "Desenha o contorno de um coração em cada bochecha.",
+        "Pinta os corações por dentro e deixa um risquinho branco, para brilharem.",
+        "Faz coraçõezinhos à volta. Acaba com o rímel e o batom a condizer."
+      ],
+      "dica": "para o coração, faz duas bolinhas lado a lado e junta-as numa ponta em baixo.",
+      "antes": "",
+      "passo4": true
+    },
+    {
       "id": "gatinho",
       "nome": "Gatinho",
       "nivel": "médio",
@@ -290,6 +344,24 @@ const CATALOGO = {
         "Risca os olhos a preto, pinta as pestanas e põe a bandolete com orelhas."
       ],
       "dica": "faz os bigodes de dentro para fora, com um gesto rápido.",
+      "antes": "",
+      "passo4": true
+    },
+    {
+      "id": "coelhinha",
+      "nome": "Coelhinha",
+      "nivel": "médio",
+      "precisa": "esponja, tinta branca, cor-de-rosa e preta, pincel fino, blush, rímel e uma bandolete de orelhas",
+      "preco": 12,
+      "frase": "Com dentinhos e orelhas caídas.",
+      "cor": "#A9E0C6",
+      "passos": [
+        "Com a esponja, faz duas manchas brancas por cima da boca.",
+        "Pinta a ponta do nariz de cor-de-rosa e puxa um risquinho preto até à boca.",
+        "Pinta dois dentes brancos por baixo da boca, contorna-os a preto e faz os bigodes.",
+        "Põe blush, pinta as pestanas e coloca a bandolete de orelhas."
+      ],
+      "dica": "sem bandolete, corta as orelhas em cartolina e cola-as numa fita.",
       "antes": "",
       "passo4": true
     },
@@ -348,6 +420,42 @@ const CATALOGO = {
       "passo4": true
     },
     {
+      "id": "rainha-do-gelo",
+      "nome": "Rainha do gelo",
+      "nivel": "médio",
+      "precisa": "sombra azul-clara e azul-forte, tinta branca, pincel fino, rímel e batom azul",
+      "preco": 14,
+      "frase": "Um floco de neve nunca é igual a outro.",
+      "cor": "#9CD3F0",
+      "passos": [
+        "Pinta as pálpebras de azul-claro.",
+        "Passa o azul mais forte por cima, até perto da sobrancelha.",
+        "Desenha um floco de neve grande e um pequeno em cada bochecha.",
+        "Faz uma tiara na testa, com um floco ao meio e bolinhas brancas. Acaba com o rímel e o batom azul."
+      ],
+      "dica": "para o floco, cruza três riscos como um asterisco e põe um V em cada ponta.",
+      "antes": "",
+      "passo4": true
+    },
+    {
+      "id": "galaxia",
+      "nome": "Galáxia",
+      "nivel": "médio",
+      "precisa": "sombra roxa e azul-escura, tinta branca e amarela, pincel, pincel fino, rímel e batom roxo",
+      "preco": 15,
+      "frase": "O céu da noite à volta dos olhos.",
+      "cor": "#FFA6C9",
+      "passos": [
+        "Pinta as pálpebras de roxo.",
+        "Com o azul-escuro, contorna o roxo e desce até às bochechas. Põe mais roxo por dentro.",
+        "Pinta estrelas e pintinhas brancas por cima do azul.",
+        "Faz uma lua amarela na testa. Acaba com o rímel e o batom roxo."
+      ],
+      "dica": "para as pintinhas, usa a ponta de um palito com pouca tinta.",
+      "antes": "",
+      "passo4": true
+    },
+    {
       "id": "sereia",
       "nome": "Sereia",
       "nivel": "caprichado",
@@ -362,6 +470,24 @@ const CATALOGO = {
         "Põe o batom lilás e pinta as pestanas."
       ],
       "dica": "uma rede de fruta encostada ao rosto da boneca serve de molde para as escamas.",
+      "antes": "",
+      "passo4": true
+    },
+    {
+      "id": "tigre",
+      "nome": "Tigre",
+      "nivel": "caprichado",
+      "precisa": "tinta laranja, branca, preta e cor-de-rosa, duas esponjas, pincel fino, rímel e batom castanho",
+      "preco": 18,
+      "frase": "Grrr! Riscas da testa ao queixo.",
+      "cor": "#A9E0C6",
+      "passos": [
+        "Com uma esponja, pinta o rosto todo de laranja.",
+        "Com outra esponja, põe branco à volta dos olhos, por cima da boca, no queixo e nos lados.",
+        "Faz riscas pretas na testa e nas bochechas, grossas por fora e fininhas na ponta.",
+        "Pinta o nariz cor-de-rosa, faz as pintinhas dos bigodes e risca os olhos a preto. Acaba com o rímel e o batom."
+      ],
+      "dica": "faz uma risca de um lado e logo a igual do outro, para o tigre ficar certinho.",
       "antes": "",
       "passo4": true
     },

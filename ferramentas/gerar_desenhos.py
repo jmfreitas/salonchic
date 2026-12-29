@@ -2,9 +2,10 @@
 
 Uso, na raiz do projeto:
     pip install cairosvg pillow
-    python ferramentas/gerar_desenhos.py
+    python ferramentas/gerar_desenhos.py            (todos)
+    python ferramentas/gerar_desenhos.py tigre      (so os indicados)
 """
-import io,os,re
+import io,os,re,sys
 from PIL import Image
 # ---------- Penteados: pecas de base e primeiros sete ----------
 import math, random, cairosvg
@@ -373,7 +374,51 @@ def pintas(q):
     return ''.join(E(X(a),b,r,r,'#fff') for a,b,r in((84,164,5),(96,176,4),(100,192,3.5),(68,166,4),(76,290,4),(88,276,3.5)))+P(f'M{X(62)} 296 L{X(50)} 262 M{X(84)} 296 L{X(74)} 262',s='#2A1230',w=3)
 corpo=P('M240 188 C247 204 247 246 240 264 C233 246 233 204 240 188Z','#2A1230')+pares(lambda q:P(f'M240 192 Q{240+q*8} 160 {240+q*20} 152',s='#2A1230',w=4)+E(240+q*20,152,4,4,'#2A1230'))
 M['borboleta']=quatro(({'sob':pares(lambda q:asa(q,0))},fino(350,170,55,'#2A1230')),({'sob':pares(lambda q:asa(q,1))},fino(330,280,62,'#FFD25E')),({'sob':pares(pintas)},fino(342,184,55,'#fff')),({'sob':corpo,'boca':'#D9542B','pestanas':1},fino(252,250,75,'#2A1230')))
-TM={'natural':('castanho','morena','rosa','#A9E0C6'),'batom-vermelho':('preto','palida','coral','#9CD3F0'),'festa':('preto','escura','ouro','#CDB9F5'),'primavera':('ruivo','palida','verde','#FFE08A'),'arco-iris':('rosa','clara','roxo','#A9E0C6'),'gatinho':('louro','clara','roxo','#FFAB8F'),'sereia':('mar','clara','coral','#FFA6C9'),'borboleta':('preto','morena','coral','#9CD3F0')}
+# ---------- Mais sete maquilhagens ----------
+sardas=''.join(E(240+q*a,b,r,r,'#A8552E',x_='opacity=".8"') for q in(-1,1) for a,b,r in((12,252,3),(26,262,3.2),(40,270,3),(54,262,3),(66,274,3.4),(80,266,2.8),(50,284,3.2),(74,290,3),(92,278,2.8),(32,278,2.8)))
+def sol(x,y,r=12):
+    return ''.join(P(f'M{x+math.cos(a)*(r+5):.1f} {y+math.sin(a)*(r+5):.1f} L{x+math.cos(a)*(r+13):.1f} {y+math.sin(a)*(r+13):.1f}',s='#E08A00',w=5) for a in(i*math.pi/4 for i in range(8)))+E(x,y,r,r,'#FFC21A','#E08A00',3)
+M['sardas-e-sol']=quatro(({'luz':1},esponja(372,300)),({'blush':'#F2704E'},pincel(330,292,55,'#F2704E')),({'extra':sardas},fino(322,280,62,'#A8552E')),({'extra':sol(334,252),'boca':'#E8806B','pestanas':1},fino(346,240,55,'#FFC21A')))
+J=lambda q:240+q*74
+M['joaninha']=quatro(({'extra':pares(lambda q:E(J(q),286,29,27,'#E0261F','#7A0F0F',2.5))},pincel(336,300,55,'#E0261F')),({'extra':pares(lambda q:P(f'M{J(q)-20} 268 Q{J(q)} 236 {J(q)+20} 268 Q{J(q)} 276 {J(q)-20} 268Z','#2A1230')+P(f'M{J(q)} 270 V312',s='#2A1230',w=4)+P(f'M{J(q)-8} 254 q-4 -10 -12 -12 M{J(q)+8} 254 q4 -10 12 -12',s='#2A1230',w=3))},fino(320,312,62,'#2A1230')),({'extra':pares(lambda q:''.join(E(J(q)+a,b,4.6,4.6,'#2A1230') for a,b in((-14,282),(14,282),(-12,299),(12,299))))},fino(330,298,62,'#2A1230')),({'extra':E(240,264,13,11,'#2A1230')+E(236,260,3.5,3,'#fff'),'boca':'#D3142F','pestanas':1},fino(252,262,75,'#2A1230')))
+def cor(x,y,k,f,s='#A3123F',w=3):return P(f'M{x} {y+20*k} C{x-34*k} {y-2*k} {x-20*k} {y-26*k} {x} {y-10*k} C{x+20*k} {y-26*k} {x+34*k} {y-2*k} {x} {y+20*k}Z',f,s,w)
+M['coracoes']=quatro(({'blush':'#F58FB0'},pincel(330,292,55,'#F58FB0')),({'extra':pares(lambda q:cor(J(q),284,1.15,'none',w=4))},fino(326,290,62,'#A3123F')),({'extra':pares(lambda q:cor(J(q),284,1.15,'#EE2F63')+P(f'M{J(q)-13} 276 q3 -7 9 -5',s='#fff',w=3.5))},pincel(328,292,58,'#EE2F63')),({'extra':pares(lambda q:cor(240+q*103,246,.42,'#FF8FB3',w=2)+cor(240+q*98,322,.4,'#FF8FB3',w=2)),'boca':'#EE2F63','pestanas':1},batom(286,324,118,'#EE2F63')))
+dentes=P('M228 331 H239.500 V353 Q234 357 228 353Z','#fff','#2A1230',2.5)+P('M240.500 331 H252 V353 Q246 357 240.500 353Z','#fff','#2A1230',2.5)
+def lebre(q):
+    X=lambda v:240+q*v
+    return P(f'M{X(34)} 62 C{X(44)} -4 {X(122)} -8 {X(150)} 52 C{X(172)} 100 {X(172)} 158 {X(150)} 172 C{X(126)} 168 {X(124)} 104 {X(104)} 70 C{X(94)} 54 {X(84)} 62 {X(80)} 84Z','#fff','#2A1230',5)+P(f'M{X(62)} 48 C{X(78)} 14 {X(120)} 22 {X(136)} 62 C{X(150)} 96 {X(154)} 132 {X(148)} 150 C{X(136)} 130 {X(134)} 92 {X(116)} 62 C{X(102)} 42 {X(80)} 38 {X(62)} 48Z','#FFB3CC')
+def fios(q):return ''.join(P(f'M{240+q*50} {298+i*10} Q{240+q*80} {294+i*11} {240+q*106} {290+i*16}',s='#2A1230',w=3) for i in range(2))+''.join(E(240+q*a,b,2.6,2.6,'#2A1230') for a,b in((24,294),(35,300)))
+M['coelhinha']=quatro(({'sob':foc},esponja(376,330)),({'extra':P('M226 260 Q240 253 254 260 Q252 274 240 279 Q228 274 226 260Z','#FF8FB3','#2A1230',3)+P('M240 279 V302',s='#2A1230',w=3)},fino(256,268,75,'#FF8FB3')),({'extra':dentes+pares(fios)},fino(254,346,75,'#fff')),({'blush':'#F58FB0','pestanas':1,'cabelo_extra':P('M112 128 Q240 -4 368 128',s='#2A1230',w=11)+pares(lebre)},pincel(332,296,58,'#F58FB0')))
+def floco(x,y,r):
+    d=''
+    for i in range(6):
+        a=i*math.pi/3+math.pi/6;c,s=math.cos(a),math.sin(a);d+=f'M{x} {y} L{x+c*r:.1f} {y+s*r:.1f} '
+        for t in(-.6,.6):d+=f'M{x+c*r*.58:.1f} {y+s*r*.58:.1f} L{x+c*r*.58+math.cos(a+t)*r*.36:.1f} {y+s*r*.58+math.sin(a+t)*r*.36:.1f} '
+    return P(d,s='#2F7CB0',w=6)+P(d,s='#fff',w=3)
+M['rainha-do-gelo']=quatro(({'sombra':(('#BFE3FA',11),)},pincel(338,204,55,'#BFE3FA')),({'sombra':(('#3E8FD9',23),('#BFE3FA',11))},pincel(348,190,55,'#3E8FD9')),({'extra':pares(lambda q:floco(240+q*82,276,20)+floco(240+q*50,300,10))},fino(326,288,62,'#fff')),({'extra':floco(240,146,17)+pares(lambda q:''.join(ponto(240+q*a,b,'#fff',c) for a,b,c in((24,150,4),(42,156,3.2),(58,164,2.6)))),'boca':'#6F9FE0','pestanas':1},batom(286,324,118,'#6F9FE0')))
+def nuvem(q):
+    X=lambda v:240+q*v
+    return P(f'M{X(98)} 190 C{X(116)} 226 {X(114)} 276 {X(84)} 306 C{X(58)} 318 {X(38)} 296 {X(50)} 274 C{X(64)} 258 {X(84)} 250 {X(98)} 190Z','#2B2A7A')+P(f'M{X(100)} 226 C{X(108)} 262 {X(96)} 288 {X(76)} 298 C{X(60)} 300 {X(54)} 288 {X(66)} 276 C{X(82)} 264 {X(94)} 252 {X(100)} 226Z','#7A3FC0')
+def estrela(x,y,r,c='#fff'):
+    return P('M'+' L'.join(f'{x+(r if i%2==0 else r*.45)*math.sin(i*math.pi/5):.1f} {y-(r if i%2==0 else r*.45)*math.cos(i*math.pi/5):.1f}' for i in range(10))+'Z',c)
+astros=pares(lambda q:estrela(240+q*92,262,8)+estrela(240+q*66,290,6)+estrela(240+q*84,190,6)+''.join(E(240+q*a,b,2.2,2.2,'#fff') for a,b in((104,236),(80,276),(54,282),(84,302),(60,182),(100,280),(40,190))))
+M['galaxia']=quatro(({'sombra':(('#A04FD0',13),)},pincel(340,202,55,'#A04FD0')),({'sombra':(('#2B2A7A',26),('#A04FD0',13)),'sob':pares(nuvem)},pincel(336,290,58,'#2B2A7A')),({'extra':astros},fino(334,272,60,'#fff')),({'extra':P('M246 122 A19 19 0 1 0 258 152 A15 15 0 0 1 246 122Z','#FFD23F','#B07A00',2.5),'boca':'#7A3FC0','pestanas':1},batom(286,324,118,'#7A3FC0')))
+cara_l=P('M240 90 C330 90 362 160 358 240 C354 321 289 378 240 380 C191 378 126 321 122 240 C118 160 150 90 240 90Z','#F7943A')
+brancos=pares(lambda q:E(240+q*56,212,43,36,'#fff')+E(240+q*24,298,32,24,'#fff')+P(f'M{240+q*113} 264 C{240+q*92} 290 {240+q*86} 326 {240+q*66} 346 C{240+q*86} 332 {240+q*104} 302 {240+q*113} 264Z','#fff'))+E(240,356,34,20,'#fff')
+def risca(x1,y1,x2,y2,w,c=0):
+    # afila da base (x1,y1) para a ponta (x2,y2)
+    dx,dy=x2-x1,y2-y1;l=math.hypot(dx,dy);nx,ny=-dy/l*w/2,dx/l*w/2;mx,my=(x1+x2)/2+nx*c,(y1+y2)/2+ny*c
+    return P(f'M{x1+nx:.1f} {y1+ny:.1f} Q{mx+nx:.1f} {my+ny:.1f} {x2} {y2} Q{mx-nx:.1f} {my-ny:.1f} {x1-nx:.1f} {y1-ny:.1f}Z','#2A1230')
+riscas=risca(240,104,240,176,13)+pares(lambda q:risca(240+q*34,124,240+q*8,150,10,q)+risca(240+q*60,146,240+q*14,170,10,q)+risca(240+q*122,252,240+q*72,264,13,q)+risca(240+q*120,280,240+q*66,286,13,q)+risca(240+q*108,310,240+q*62,308,12,q)+risca(240+q*88,342,240+q*54,330,10,q))
+M['tigre']=quatro(({'sob':cara_l},esponja(376,320).replace('#FFC2DA','#F7943A')),({'sob':brancos},esponja(376,330).replace('#FFC2DA','#fff')),({'extra':riscas},fino(330,268,62,'#2A1230')),({'extra':P('M224 258 Q240 250 256 258 Q253 274 240 280 Q227 274 224 258Z','#F28AA0','#2A1230',3.5)+P('M240 280 V303',s='#2A1230',w=3.5)+pares(lambda q:''.join(E(240+q*a,b,2.8,2.8,'#2A1230') for a,b in((22,292),(33,298),(23,303)))),'risco':1,'pestanas':1,'boca':'#8C3A3A'},fino(256,268,75,'#2A1230')))
+TM={'natural':('castanho','morena','rosa','#A9E0C6'),'batom-vermelho':('preto','palida','coral','#9CD3F0'),'festa':('preto','escura','ouro','#CDB9F5'),'primavera':('ruivo','palida','verde','#FFE08A'),'arco-iris':('rosa','clara','roxo','#A9E0C6'),'gatinho':('louro','clara','roxo','#FFAB8F'),'sereia':('mar','clara','coral','#FFA6C9'),'borboleta':('preto','morena','coral','#9CD3F0'),
+'sardas-e-sol':('ruivo', 'clara', 'verde', '#9CD3F0'),
+'joaninha':('castanho', 'clara', 'verde', '#FFE08A'),
+'coracoes':('louro', 'palida', 'rosa', '#CDB9F5'),
+'coelhinha':('preto', 'morena', 'rosa', '#A9E0C6'),
+'rainha-do-gelo':('louro', 'escura', 'roxo', '#9CD3F0'),
+'galaxia':('mar', 'morena', 'ouro', '#FFA6C9'),
+'tigre':('castanho', 'morena', 'coral', '#A9E0C6')}
 
 # ---------- Exportar ----------
 IDS=['meio-preso','rabo-virado','rabo-de-bolhas','dois-carrapitos','tranca-classica','carrapito-bailarina','coroa-de-trancas','ondas','coracao','tranca-com-fita','espinha-de-peixe','laco-de-cabelo','tranca-embutida']
@@ -384,12 +429,15 @@ def guarda(p,nome,lado,dy=0,fundo=''):
     f=os.path.join(RAIZ,nome);os.makedirs(os.path.dirname(f),exist_ok=True)
     im.save(f,**({} if f.endswith('png') else dict(quality=80,method=6)))
 if __name__=='__main__':
+    so=sys.argv[1:]
     for id_,chave,tom in zip(IDS,CAB,look):
+        if so and id_ not in so:continue
         ps=[tint(p,tom) for p in CAB[chave]]
         for i,p in enumerate(ps[:3],1):guarda(p,f'img/cabelo/{id_}-{i}.webp',400,25)
         if id_=='rabo-virado':guarda(ps[3],f'img/cabelo/{id_}-4.webp',400,25);ps[3]=tint(RABO_VIRADO_FINAL,tom)
         guarda(ps[3].replace(SP,''),f'img/cabelo/{id_}-final.webp',640,25)
     for id_,ps in M.items():
+        if so and id_ not in so:continue
         for i,p in enumerate(ps[:4],1):guarda(tint(p,TM[id_]),f'img/maquilhagem/{id_}-{i}.webp',400)
         guarda(tint(ps[4],TM[id_]),f'img/maquilhagem/{id_}-final.webp',640)
-    for n in(192,512):guarda(f'<g transform="translate(24 62) scale(.9)">{tint(M["natural"][4],TM["natural"])}</g>',f'img/icone-{n}.png',n,0,'<rect width="480" height="480" fill="#FF8FBC"/>')
+    for n in(() if so else (192,512)):guarda(f'<g transform="translate(24 62) scale(.9)">{tint(M["natural"][4],TM["natural"])}</g>',f'img/icone-{n}.png',n,0,'<rect width="480" height="480" fill="#FF8FBC"/>')
