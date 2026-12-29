@@ -61,6 +61,21 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   setInterval(verifica, 30 * 60000);
 }
 
+// ---------- Ecrã sempre ligado (só na app instalada) ----------
+if (instalada && 'wakeLock' in navigator) {
+  let trinco = null, aPedir = false;
+  const ligaEcra = async () => {
+    if (aPedir || (trinco && !trinco.released) || document.visibilityState !== 'visible') return;
+    aPedir = true;
+    try { trinco = await navigator.wakeLock.request('screen'); } catch (e) {} // recusado (p. ex. pouca bateria): tenta no próximo toque
+    aPedir = false;
+  };
+  ligaEcra();
+  // O sistema solta o pedido sempre que a app sai do ecrã, por isso volta a pedir-se.
+  document.addEventListener('visibilitychange', ligaEcra);
+  document.addEventListener('click', ligaEcra);
+}
+
 // ---------- Instalação ----------
 const recusou = () => ler(localStorage, 'salon-chic-instalar') === 'nao';
 const recusa = () => por(localStorage, 'salon-chic-instalar', 'nao');

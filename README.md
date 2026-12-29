@@ -18,7 +18,7 @@ A partir do site publicado (não do ficheiro aberto na pasta):
 - **Android e computador (Chrome ou Edge):** toca em **Instalar** no aviso amarelo, ou no menu do navegador.
 - **iPhone e iPad (Safari):** **Partilhar → Adicionar ao ecrã principal**.
 
-Depois da primeira abertura, funciona sem internet.
+Depois da primeira abertura, funciona sem internet. Na app instalada, o ecrã mantém-se ligado enquanto ela estiver à vista.
 
 ## Atualizações
 
