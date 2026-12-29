@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Salon Chic</title>
+<meta name="description" content="Salão de beleza de faz de conta para bonecas: uma revista de penteados e maquilhagens com preços em brilhos, extras, passo a passo desenhado e caixa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2A1230">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="br" viewBox="0 0 24 24"><path d="M12 0c1.2 7.6 4.4 10.8 12 12-7.6 1.2-10.8 4.4-12 12-1.2-7.6-4.4-10.8-12-12C7.6 10.8 10.8 7.6 12 0z"/></symbol></svg>
+<nav id="abas" aria-label="Áreas do salão">
+  <button data-area="cabelo">Cabelo</button>
+  <button data-area="maquilhagem">Maquilhagem</button>
+</nav>
+<main id="rev" tabindex="0" aria-label="Revista do salão"></main>
+<nav id="nav" aria-label="Revista">
+  <button class="st" id="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <div><button id="irIndice">Índice</button><button id="irMarca" hidden>Pedido</button><button id="irCaixa"></button></div>
+  <button class="st" id="seg" aria-label="Página seguinte"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+</nav>
+<dialog id="como" aria-labelledby="comoT"></dialog>
+<dialog id="pedido" aria-labelledby="pedidoT"></dialog>
+<dialog id="talao" aria-labelledby="talaoT"></dialog>
+<dialog id="caixa" aria-labelledby="caixaT"></dialog>
+<noscript>Esta página precisa de JavaScript para abrir a revista.</noscript>
+<script src="js/dados.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
