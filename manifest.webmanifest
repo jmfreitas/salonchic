@@ -3,13 +3,56 @@
   "short_name": "Salon Chic",
   "description": "Salão de beleza de faz de conta para bonecas",
   "lang": "pt-PT",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FF8FBC",
   "theme_color": "#2A1230",
   "icons": [
-    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "categories": [
+    "games",
+    "kids"
+  ],
+  "screenshots": [
+    {
+      "src": "img/ecra-telemovel.png",
+      "sizes": "780x1520",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Revista de penteados e maquilhagem"
+    },
+    {
+      "src": "img/ecra-computador.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Revista aberta em duas páginas"
+    }
   ]
 }

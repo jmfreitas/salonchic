@@ -392,4 +392,4 @@ if __name__=='__main__':
     for id_,ps in M.items():
         for i,p in enumerate(ps[:4],1):guarda(tint(p,TM[id_]),f'img/maquilhagem/{id_}-{i}.webp',400)
         guarda(tint(ps[4],TM[id_]),f'img/maquilhagem/{id_}-final.webp',640)
-    for n in(192,512):guarda(f'<g transform="translate(48 70) scale(.8)">{tint(M["natural"][4],TM["natural"])}</g>'.replace('scale(.8)','scale(.8)'),f'img/icone-{n}.png',n,0,'<rect width="480" height="480" fill="#FF8FBC"/>')
+    for n in(192,512):guarda(f'<g transform="translate(24 62) scale(.9)">{tint(M["natural"][4],TM["natural"])}</g>',f'img/icone-{n}.png',n,0,'<rect width="480" height="480" fill="#FF8FBC"/>')

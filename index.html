@@ -8,28 +8,57 @@
 <meta name="theme-color" content="#2A1230">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icone-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salon Chic">
 <link rel="apple-touch-icon" href="img/icone-192.png">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="br" viewBox="0 0 24 24"><path d="M12 0c1.2 7.6 4.4 10.8 12 12-7.6 1.2-10.8 4.4-12 12-1.2-7.6-4.4-10.8-12-12C7.6 10.8 10.8 7.6 12 0z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="br" viewBox="0 0 24 24"><path d="M12 0c1.2 7.6 4.4 10.8 12 12-7.6 1.2-10.8 4.4-12 12-1.2-7.6-4.4-10.8-12-12C7.6 10.8 10.8 7.6 12 0z"/></symbol>
+<!-- Ícones, para quem ainda não lê -->
+<symbol id="i-cabelo" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L20 18M8.5 16L20 6"/></symbol>
+<symbol id="i-maquilhagem" viewBox="0 0 24 24"><path d="M9 11V5l6-3v9M7.5 11h9v4h-9zM6.5 15h11v7h-11z"/></symbol>
+<symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></symbol>
+<symbol id="i-saco" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.5 11V7a3.5 3.5 0 017 0v4"/></symbol>
+<symbol id="i-caixa" viewBox="0 0 24 24"><path d="M4 10h16v11H4zM4 10L8 4h8l4 6M4 15h16M10.5 18h3"/></symbol>
+<symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 4.5V19c3-.5 6-.5 9 1.5 3-2 6-2 9-1.5V4.5C18 4 15 4 12 6zM12 6v14.5"/></symbol>
+<symbol id="i-ver" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
+<symbol id="i-extras" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol>
+<symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.5-5 4-7 8.5-7s8 2 8.5 7"/></symbol>
+<symbol id="i-certo" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+<symbol id="i-trocar" viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></symbol>
+<symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+<symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6c.6 4 2 5.4 6 6-4 .6-5.4 2-6 6-.6-4-2-5.4-6-6 4-.6 5.4-2 6-6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-dica" viewBox="0 0 24 24"><path d="M9 17c0-3-3-4-3-8a6 6 0 0112 0c0 4-3 5-3 8zM9.5 21h5"/></symbol>
+<symbol id="i-atencao" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 9.5v5M12 17.8v.2"/></symbol>
+<symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 9l2-6h14l2 6a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0zM10 21v-6h4v6"/></symbol>
+<symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+<symbol id="i-carinha" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 9v.5M15.5 9v.5M7.5 14c2.5 4 6.5 4 9 0"/></symbol>
+<symbol id="i-antes" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol>
+<symbol id="i-depois" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol>
+</svg>
 <nav id="abas" aria-label="Áreas do salão">
-  <button data-area="cabelo">Cabelo</button>
-  <button data-area="maquilhagem">Maquilhagem</button>
+  <button data-area="cabelo"><svg class="ico" aria-hidden="true"><use href="#i-cabelo"/></svg>Cabelo</button>
+  <button data-area="maquilhagem"><svg class="ico" aria-hidden="true"><use href="#i-maquilhagem"/></svg>Maquilhagem</button>
 </nav>
+<div id="aviso" role="status" hidden><p id="avisoTexto"></p><button id="avisoBotao"></button><button id="avisoFechar" aria-label="Fechar aviso"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>
 <main id="rev" tabindex="0" aria-label="Revista do salão"></main>
 <nav id="nav" aria-label="Revista">
   <button class="st" id="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
-  <div><button id="irIndice">Índice</button><button id="irMarca" hidden>Pedido</button><button id="irCaixa"></button></div>
+  <div><button id="irIndice"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg>Índice</button><button id="irMarca" hidden><svg class="ico" aria-hidden="true"><use href="#i-saco"/></svg>Pedido</button><button id="irCaixa"></button></div>
   <button class="st" id="seg" aria-label="Página seguinte"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
 </nav>
 <dialog id="como" aria-labelledby="comoT"></dialog>
 <dialog id="pedido" aria-labelledby="pedidoT"></dialog>
 <dialog id="talao" aria-labelledby="talaoT"></dialog>
+<dialog id="opiniao" aria-labelledby="opiniaoT"></dialog>
 <dialog id="caixa" aria-labelledby="caixaT"></dialog>
 <noscript>Esta página precisa de JavaScript para abrir a revista.</noscript>
 <script src="js/dados.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
 </body>
 </html>
